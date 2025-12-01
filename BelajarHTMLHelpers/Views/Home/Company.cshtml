@@ -1,0 +1,25 @@
+﻿@model Company
+@{
+    ViewBag.Title = "Company Page";
+}
+
+<h2>Home Page</h2>
+
+@using (Html.BeginForm())
+{
+    <div class="form-group">
+        @foreach (var department in Model.Departments())
+        {
+            <div class="form-check">
+                <label class="form-check-label">
+                    @Html.RadioButtonFor(m => m.SelectedDepartment, department.Id, new { @class = "form-check-input" })
+                    @department.Name
+                </label>
+            </div>
+        }
+    </div>
+
+    <div class="form-group">
+        <input type="submit" value="Submit" class="btn btn-primary" />
+    </div>
+}

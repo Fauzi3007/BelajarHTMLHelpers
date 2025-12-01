@@ -1,0 +1,28 @@
+﻿@model UserRoleViewModel
+
+@{
+    ViewData["Title"] = "AssignRoles";
+}
+
+<h2>Assign Roles to @Model.UserName</h2>
+
+<form asp-action="AssignRoles" asp-controller="Admin" method="post">
+   
+    <div class="form-group">
+        <label for="Roles">Select Roles</label>
+
+        @Html.ListBoxFor(m => m.SelectedRoleIds, new MultiSelectList(Model.AvailableRoles, "RoleId", "RoleName"), new { @class = "form-control" })
+       
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Assign Roles</button>
+</form>
+
+@if (ViewBag.Message != null)
+{
+   
+
+    <div class="alert alert-info mt-3">
+        @ViewBag.Message
+    </div>
+}
